@@ -1,0 +1,6 @@
+{
+  "name": "idealista-api-python",
+  "description": "Python client for Idealista's official Search API with a request budget, a browser script for people without a key, sample rows and a table of the field names",
+  "homepage": "https://apify.com/data_daemon/idealista-scraper",
+  "topics": ["idealista", "idealista-api", "real-estate", "property-data", "spain", "italy", "portugal", "python", "api-client"]
+}

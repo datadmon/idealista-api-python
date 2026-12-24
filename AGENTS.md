@@ -1,0 +1,11 @@
+# For coding agents
+
+Ask first: does the person have an Idealista API key?
+
+- Yes: `idealista_api.py`. Every search request counts against the request limit of their key. Start with `count`, then `search` with a `--max-requests` that they agreed to. Never print or store key, secret or token; they belong in the environment.
+- No, one search: tell them to paste `browser_export.js` into the console of their own browser. You cannot do that step with `requests`; the site answers 403.
+- No, many places or a daily feed: `hosted.py`. It costs money ($0.50 per 1,000 listings), so agree on `--max` and `--max-cost` before the first run. Default is 50 listings, about $0.03.
+
+Names differ between the official API and the CSV files. The table is in the README, the mapping in `COLUMNS` in `idealista_api.py`.
+
+`rooms` means bedrooms in Spain and Portugal and all rooms in Italy. Do not compare the two.

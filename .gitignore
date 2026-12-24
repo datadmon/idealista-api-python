@@ -1,0 +1,6 @@
+__pycache__/
+.env
+idealista_seen.json
+/*.csv
+/*.json
+!/repo.json

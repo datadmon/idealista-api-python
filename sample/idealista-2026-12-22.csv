@@ -1,0 +1,41 @@
+listingId,country,transaction,propertyType,propertySubtype,price,currency,pricePeriod,pricePerSqm,previousPrice,priceDropPercent,areaSqm,rooms,bathrooms,floor,floorText,isExterior,hasElevator,condition,energyRating,hasTerrace,hasAirConditioning,neighborhood,city,publishedWithin,advertiserType,imageCount,hasFloorPlan
+112143970,es,sale,home,flat,319000,EUR,,5907.41,339000,6,54,2,,0,Bajo,true,false,,,,,Ventilla-Almenara,Madrid,older,agency,26,true
+112849551,es,sale,home,flat,587800,EUR,,5202,,,113,3,,13,13ª planta,true,true,,,,,Los Berrocales,Madrid,older,agency,21,true
+113289512,es,sale,home,flat,430000,EUR,,3739,,,115,4,,4,4ª planta,true,true,,,,,Pinar del Rey,Madrid,month,agency,16,false
+113092449,es,sale,home,flat,430000,EUR,,7166.67,450000,4,60,2,,0,Bajo,true,true,,,,,Arapiles,Madrid,older,agency,19,false
+112710147,es,sale,home,flat,2075000,EUR,,12575.76,2150000,3,165,3,,,,true,true,,,,,Goya,Madrid,month,agency,47,false
+113243794,es,sale,home,flat,892424,EUR,,7197,,,124,3,,12,12ª planta,true,true,,,,,Las Tablas,Madrid,month,agency,8,true
+113345296,es,sale,home,flat,470000,EUR,,5341,,,88,3,,0,Bajo,false,true,,,,,Bellas Vistas,Madrid,week,agency,21,false
+112045111,es,sale,home,flat,470000,EUR,,4700,,,100,3,,1,1ª planta,true,false,,,,,Trafalgar,Madrid,older,agency,1,false
+112098969,es,sale,home,penthouse,430000,EUR,,6142.86,450000,4,70,2,,5,5ª planta,true,true,,,,,Chueca-Justicia,Madrid,older,agency,20,false
+110870260,es,sale,home,duplex,430000,EUR,,5000,,,86,,,0,Bajo,false,true,,,,,Delicias,Madrid,older,agency,19,true
+113218370,es,sale,home,flat,370000,EUR,,5522,,,67,3,,7,7ª planta,true,true,,,,,Canillas,Madrid,month,agency,14,false
+110874921,es,sale,home,flat,249000,EUR,,3891,,,64,2,,0,Bajo,true,false,,,,,Opañel,Madrid,older,agency,34,false
+112026505,es,sale,home,flat,470000,EUR,,6104,,,77,2,,2,2ª planta,true,true,,,,,Campamento,Madrid,older,agency,10,true
+112977256,es,sale,home,flat,305000,EUR,,4067,,,75,3,,3,3ª planta,true,false,,,,,Almendrales,Madrid,older,agency,28,true
+113030911,es,sale,home,flat,410000,EUR,,4607,,,89,3,,,,true,true,,,,,Águilas,Madrid,older,agency,11,true
+111440464,es,sale,home,penthouse,370000,EUR,,4458,,,83,1,,3,3ª planta,true,true,,,,,Los Cármenes,Madrid,older,agency,30,true
+113119644,es,sale,home,flat,283000,EUR,,4224,,,67,2,,3,3ª planta,true,true,,,,,Casco Histórico de Barajas,Madrid,older,agency,7,true
+110475456,es,sale,home,flat,284000,EUR,,3054,,,93,3,,4,4ª planta,,true,,,,,Los Ángeles,Madrid,older,agency,33,true
+112876153,es,sale,home,flat,179000,EUR,,3580,,,50,2,,2,2ª planta,true,false,,,,,Hellín,Madrid,older,agency,18,true
+113202942,es,sale,home,flat,253400,EUR,,4445.61,264700,4,57,3,,3,3ª planta,false,true,,,,,Chopera,Madrid,month,agency,25,false
+37906398,it,rent,home,flat,2600,EUR,month,20,,,130,4,2,3,3º piano,,true,good,E-G,,true,Corso Genova,Milano,48 hours,agency,44,true
+37905820,it,rent,home,flat,12000,EUR,month,57.14,,,210,5,2,2,2º piano,,true,good,E-G,true,true,Palestro - Monforte,Milano,48 hours,agency,21,true
+37905753,it,rent,home,flat,1100,EUR,month,20,,,55,2,1,3,3º piano,,true,,E-G,,,Porta Romana,Milano,48 hours,agency,4,true
+37905673,it,rent,home,flat,2700,EUR,month,21.77,,,124,3,1,6,6º piano,,true,good,E-G,,true,Cinque Giornate - Cadore,Milano,48 hours,agency,19,false
+13555860,it,rent,home,studio,700,EUR,month,23.33,,,30,1,1,1,1º piano,,true,good,E-G,,,Gallaratese,Milano,48 hours,agency,10,false
+37904851,it,rent,home,penthouse,2500,EUR,month,25,,,100,3,2,6,6º piano,,true,good,C-D,,true,Buenos Aires,Milano,48 hours,agency,13,false
+37903929,it,rent,home,flat,2500,EUR,month,28.74,,,87,3,2,,Piano rialzato,,true,good,E-G,,,Indipendenza - Regina Giovanna,Milano,48 hours,agency,24,true
+37829783,it,rent,home,flat,2855,EUR,month,52.87,,,54,2,1,5,5º piano,,true,good,E-G,,,Morgagni - Bacone,Milano,48 hours,agency,19,false
+37900079,it,rent,home,flat,2950,EUR,month,38.82,,,76,2,1,1,1º piano,,true,good,E-G,true,,Gottardo,Milano,48 hours,agency,27,false
+37899974,it,rent,home,flat,2550,EUR,month,35.92,,,71,2,1,4,4º piano,,false,good,,,,Missori - Augusto,Milano,48 hours,agency,11,false
+37889894,it,rent,home,flat,2550,EUR,month,20.4,,,125,4,2,4,4º piano,,true,good,E-G,true,,Fiera,Milano,48 hours,agency,48,true
+37900807,it,rent,home,flat,2290,EUR,month,26.94,,,85,3,1,,Piano rialzato,,true,good,E-G,,true,Brera - Montenapoleone,Milano,48 hours,agency,26,true
+37900046,it,rent,home,flat,2300,EUR,month,60.53,,,38,2,1,6,6º piano,,true,good,E-G,,,Duomo - San Babila,Milano,48 hours,agency,12,false
+37890385,it,rent,home,flat,2400,EUR,month,58.54,,,41,2,1,3,3º piano,,true,good,C-D,,true,Carrobbio - Cinque Vie,Milano,48 hours,agency,17,true
+37904441,it,rent,home,flat,1600,EUR,month,23.88,,,67,2,2,1,1º piano,,true,good,E-G,true,true,Centrale,Milano,48 hours,agency,24,true
+37900648,it,rent,home,studio,1673,EUR,month,32.17,,,52,1,1,,,,false,good,E-G,,,Lambrate,Milano,48 hours,agency,10,false
+37890842,it,rent,home,flat,1500,EUR,month,30,,,50,2,1,3,3º piano,,true,good,E-G,,true,Moscova,Milano,48 hours,agency,30,true
+37888076,it,rent,home,flat,1600,EUR,month,21.33,,,75,2,1,5,5º piano,,true,good,E-G,,true,Tribunale - Guastalla,Milano,48 hours,agency,28,false
+37900692,it,rent,home,flat,2100,EUR,month,17.5,,,120,4,1,3,3º piano,,true,good,,,true,Barona - San Paolo,Milano,48 hours,agency,45,true
+37898692,it,rent,home,flat,1950,EUR,month,27.86,,,70,2,1,5,5º piano,,true,good,A-B,true,true,Bicocca - Bignami,Milano,48 hours,agency,16,false
