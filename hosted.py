@@ -2,40 +2,32 @@
 
 Python 3.9+, standard library only. Set APIFY_TOKEN (Apify Console > Settings > API & Integrations).
 
-    python hosted.py read "Cádiz" --max 0 --max-cost 1                       # all homes for sale in Cádiz
-    python hosted.py read "Milano" --country it --rent --features --max 200  # with bathrooms, condition, energy rating
+    python hosted.py read "Cádiz" --max 0 --max-cost 1                       # for sale in Cádiz, up to the USD limit
+    python hosted.py read "Milano" --country it --rent --features --max 200 --max-cost 0.25  # with bathrooms, condition, energy rating
     python hosted.py new "Chamberí, Madrid" --rent --name chamberi --max-cost 1   # only adverts not delivered before
     python hosted.py reread DATASET_ID                                       # a finished run again, no charge
 
 $0.50 per 1,000 listings, $1 per 1,000 with --features, $0.001 per run (24 December 2026).
 """
 import argparse
-import json
-import os
-import pathlib
-import sys
-import urllib.parse
-import urllib.request
 
-API = "https://api.apify.com/v2"
+from apify_export import add_options, execute, main_guard, record
+
 ACTOR = "data_daemon~idealista-scraper"
+ACTOR_ID = "kVyXvHbeTBOpRYN48"
+EVENTS = ("listing", "listing-with-features")
 
-
-def api(method, path, body=None, **query):
-    token = os.environ.get("APIFY_TOKEN") or sys.exit("Set APIFY_TOKEN first.")
-    url = f"{API}{path}" + (f"?{urllib.parse.urlencode(query)}" if query else "")
-    request = urllib.request.Request(url, None if body is None else json.dumps(body).encode(),
-                                     {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}, method=method)
-    with urllib.request.urlopen(request, timeout=120) as answer:
-        return json.load(answer)
-
-
-def run(actor_input, max_cost):
-    job = api("POST", f"/acts/{ACTOR}/runs", actor_input, maxTotalChargeUsd=max_cost)["data"]
-    while job["status"] in ("READY", "RUNNING", "TIMING-OUT", "ABORTING"):
-        job = api("GET", f"/actor-runs/{job['id']}", waitForFinish=60)["data"]
-    print(f"{job['status']}. {job.get('statusMessage') or ''} Dataset {job['defaultDatasetId']}", file=sys.stderr)
-    return api("GET", f"/datasets/{job['defaultDatasetId']}/items", clean=1, format="json")
+def complete(run, count, job):
+    report = record(run)
+    memory = report.get("onlyNewMemory")
+    notes = report["status"].lower()
+    return (report["new"] == count and not any(report["stoppedEarly"].values())
+            and not any(report.get(key) for key in ("failures", "skippedUnprocessable", "incomplete",
+                                                     "notReceived", "notes"))
+            and (memory is None or (memory["written"] and not memory["dropped"]))
+            and "maximum cost" not in notes and "without features" not in notes
+            and "did not confirm" not in notes and "stopped early" not in notes
+            and ("stopped at maxresults" not in notes or bool(job and job["maxResults"] == count > 0)))
 
 
 def main():
@@ -45,22 +37,27 @@ def main():
     ap.add_argument("--country", choices=["es", "it", "pt"], default="es")
     ap.add_argument("--rent", action="store_true", help="for rent instead of for sale")
     ap.add_argument("--features", action="store_true", help="bathrooms, condition, energy rating, terrace, pool ...")
-    ap.add_argument("--max", type=int, default=50, help="listings to save, 0 = all")
+    ap.add_argument("--max", type=int, help="listings to save, 0 = all")
     ap.add_argument("--name", help="new: name of the memory, one per search")
-    ap.add_argument("--max-cost", type=float, default=0.25, help="most the run may cost, in USD")
-    ap.add_argument("--out", default="idealista.json")
+    add_options(ap)
     a = ap.parse_args()
+    order = (a, ACTOR, ACTOR_ID, "idealista", EVENTS, complete)
     if a.job == "reread":
-        rows = api("GET", f"/datasets/{a.places[0]}/items", clean=1, format="json")
-    else:
-        job = {"country": a.country, "transaction": "rent" if a.rent else "sale", "locations": a.places, "maxResults": a.max,
-               "includeFeatures": a.features, "includeImages": False}
-        if a.job == "new":
-            job.update({"onlyNewSinceLastRun": True, "maxResults": 0, **({"stateName": a.name} if a.name else {})})
-        rows = run(job, a.max_cost)
-    pathlib.Path(a.out).write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(rows):,} listings -> {a.out}")
+        if len(a.places) != 1:
+            ap.error("reread needs exactly one dataset id")
+        return execute(*order, dataset=a.places[0])
+    if not all(place.strip() for place in a.places) or (a.max is not None and a.max < 0):
+        ap.error("supply a location and use 0 or a positive number for --max")
+    if a.max is None:
+        a.max = 0 if a.job == "new" else 50
+    job = {"country": a.country, "transaction": "rent" if a.rent else "sale", "locations": a.places, "maxResults": a.max,
+           "includeFeatures": a.features, "includeImages": False}
+    if a.job == "new":
+        job["onlyNewSinceLastRun"] = True
+        if a.name:
+            job["stateName"] = a.name
+    execute(*order, job=job)
 
 
 if __name__ == "__main__":
-    main()
+    main_guard(main)

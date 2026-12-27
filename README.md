@@ -95,8 +95,16 @@ All of these are asking prices. What people paid is in the statistics of the not
 The [Idealista Scraper](https://apify.com/data_daemon/idealista-scraper) on Apify needs no Idealista key. It splits large searches itself (all 20,148 homes for sale in Madrid on 22 December 2026 in one run), can deliver only what is new, and costs **$0.50 per 1,000 listings, $1 with bathrooms, condition and energy rating, plus $0.001 per run** (24 December 2026). The listing prices are the same on every Apify plan; the run fee is a little lower on Scale and Business. Apify's free plan includes $5 of usage a month, which is almost 10,000 listings.
 
 ```bash
-python hosted.py read "Cádiz" --max 0 --max-cost 1
+python hosted.py read "Cádiz" --max 0 --max-cost 1 --out cadiz.json
 ```
+
+The `read` command defaults to 50 listings. The `new` command defaults to all unseen listings within your budget. Both honor `--max` when supplied. For the next delivery, keep the same filters and `--name` and change `--out`. Keep any partial file because the feed may already remember those listings.
+
+Keep `apify_export.py` next to `hosted.py`. Set `APIFY_TOKEN` in the environment. Each paid order needs an explicit `--max-cost` in USD. Use a fresh `--out` file for **each new order**. Keep its `.receipt.json` private. It contains your inputs and the run and dataset IDs once confirmed.
+
+If the connection breaks, repeat the exact command from the same folder with its receipt intact. It can finish downloading the same run. If the start was unconfirmed, check Apify Console before ordering again. To recover a known dataset, use `python hosted.py reread DATASET_ID --out recovered.json`. This starts no Actor.
+
+Existing files are preserved. A failed run, a charge limit or an unverified count gives a nonzero exit. If rows were recovered, look for `.partial.json` and check the run message before using them.
 
 For an MCP client: `https://mcp.apify.com/?tools=data_daemon/idealista-scraper`, bearer token = Apify token.
 
